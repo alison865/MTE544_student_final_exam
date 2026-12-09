@@ -11,18 +11,19 @@ class mecanum_kinematics:
 
     def __init__(self, wheel_radius=0.05, lx=0.10, ly=0.10, max_wheel_speed=12.0):
 
-        # TODO Part 1: Complete the missing parts
+        # TODONE Part 1: Complete the missing parts
         self.r=wheel_radius
-        self.lx=...
-        self.ly=...
+        self.lx=lx
+        self.ly=ly
         self.max_wheel_speed=max_wheel_speed
 
 
     # body twist (vx, vy, w) -> wheel angular speeds [rad/s], numpy array (fl, fr, rl, rr)
     def inverse_kinematics(self, vx, vy, w):
-        # TODO Part 1: implement the inverse kinematics
+        # TODONE Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
-        return ...
+        U = (1/self.r) * np.array([[1, -1, -self.ly - self.lx], [1, 1, self.ly + self.lx], [1, 1, -self.ly - self.lx], [1, -1, self.ly + self.lx]]) @ np.array([[vx], [vy], [w]])
+        return U
 
 
     # Scale ALL the wheels by the same factor so that the fastest one respects
