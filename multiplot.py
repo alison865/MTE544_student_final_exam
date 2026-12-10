@@ -54,7 +54,6 @@ def plot_errors(filenames, save):
         d = load(filename)
         t = d["stamp"] - d["stamp"][0]
 
-        # Use the parent folder as the label if both files are named eval.csv.
         label = os.path.basename(os.path.dirname(os.path.abspath(filename)))
         color = ["red", "blue", "green"][i % 3]
 
@@ -137,7 +136,7 @@ def plot_goal_b_position_error(filenames, save):
 
 
 def plot_motion_trajectories(filenames, speeds, durations, save):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(12, 5))
     for ax, filename, motion, speed, duration in zip(
             axes, filenames, ("Forward", "Lateral"), speeds, durations):
         d = load(filename)
@@ -150,7 +149,8 @@ def plot_motion_trajectories(filenames, speeds, durations, save):
         ax.set_title(f"{motion} motion\nCommanded speed: {speed:g} m/s; duration: {duration:g} s")
         ax.set_xlabel("x [m]")
         ax.set_ylabel("y [m]")
-        ax.set_aspect("equal", adjustable="datalim")
+        ax.tick_params(axis="y", labelleft=True)
+        ax.set_aspect("equal")
         ax.grid(True)
         ax.legend()
     fig.tight_layout()
